@@ -1,0 +1,12 @@
+{
+  "settings_title": "Archivos fijados",
+  "settings_intro": "Elige imágenes, GIFs o vídeos MP4 con el explorador del sistema. Cada archivo aparece como una ventana flotante en el escritorio; puedes añadir hasta 32.",
+  "select_file": "Elige una imagen, GIF, vídeo u otro archivo",
+  "no_file": "Sin archivo",
+  "change_file": "Cambiar archivo",
+  "choose_file": "Elegir archivo",
+  "remove_file": "Quitar",
+  "add_file": "Añadir archivo",
+  "toggle_pins": "Mostrar u ocultar archivos en el escritorio",
+  "picker_title": "Selecciona un archivo para fijar"
+}
