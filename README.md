@@ -8,7 +8,7 @@ Run this command to install the latest published version:
 serpantinum plugin install adrx-1/serpantinum-pinned-files
 ```
 
-Then open **Settings → Plugins → Pinned Files** and choose **Elegir archivo**. Serpantinum opens its system file picker, Ski. Each selected file gets its own floating preview; use **Añadir archivo** to add more, up to 32. PNG, JPG/JPEG, GIF, WebP, BMP and SVG are previewed. Other file types show their filename and open with the default application.
+Then open **Settings → Plugins → Pinned Files** and choose **Elegir archivo**. Serpantinum opens its system file picker, Ski. Each selected file gets its own floating preview; use **Añadir archivo** to add more, up to 32. PNG, JPG/JPEG, GIF, WebP, BMP and SVG are previewed; MP4 videos play muted in a loop. Other file types show their filename and open with the default application.
 
 Every saved file appears as a separate transparent, floating object. Drag with the left button to move it; drag with the right button to resize it. A thick, straight blue outline at the image edge marks resize mode; move the cursor away from the image's top-left corner to grow it and toward that corner to shrink it. The image keeps its aspect ratio, and the clickable outline follows its visible dimensions. Position and size are saved. Left-click opens the file; a right-click without dragging does nothing. Use the settings button or `serpantinum plugin window vam.pinned-files pins toggle` to show or hide all pins.
 

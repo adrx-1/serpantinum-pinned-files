@@ -1,5 +1,6 @@
 import QtQuick
 import Quickshell
+import QtMultimedia
 import qs.sdk
 
 PluginWindow {
@@ -33,14 +34,21 @@ PluginWindow {
                          .filter(item => String(item.path || "").trim().length > 0);
     }
 
+    function savedCoordinate(value, fallback, maxPosition) {
+        const number = Number(value);
+        const coordinate = value !== undefined && value !== null && Number.isFinite(number) ? number : fallback;
+        return Math.max(0, Math.min(Math.max(0, maxPosition), coordinate));
+    }
+
     function pinRect(index) {
         if (index >= pinItems.length) return Qt.rect(0, 0, 0, 0);
         const item = pinItems[index];
-        const x = Number(item.x) || (plugin.s(80) + (index % 3) * plugin.s(280));
-        const y = Number(item.y) || (plugin.s(150) + Math.floor(index / 3) * plugin.s(230));
         const imagePin = isImage(String(item.path || ""));
+        const videoPin = isVideo(String(item.path || ""));
         const width = Number(item.width) || plugin.s(300);
-        const height = Number(item.height) || plugin.s(imagePin ? 220 : 70);
+        const height = Number(item.height) || plugin.s(imagePin || videoPin ? 220 : 70);
+        const x = savedCoordinate(item.x, plugin.s(80) + (index % 3) * plugin.s(280), root.width - width);
+        const y = savedCoordinate(item.y, plugin.s(150) + Math.floor(index / 3) * plugin.s(230), root.height - height);
         return Qt.rect(x, y, width, height);
     }
 
@@ -59,12 +67,17 @@ PluginWindow {
     }
 
     function urlFor(path) {
-        if (String(path).startsWith("file://")) return String(path);
-        return "file://" + encodeURI(String(path));
+        const value = String(path);
+        if (value.startsWith("file://")) return value;
+        return "file://" + value.split("/").map(part => encodeURIComponent(part)).join("/");
     }
 
     function isImage(path) {
         return /\.(png|jpe?g|gif|webp|bmp|svg)$/i.test(String(path));
+    }
+
+    function isVideo(path) {
+        return /\.mp4$/i.test(String(path));
     }
 
     Component.onCompleted: loadPins()
@@ -280,16 +293,17 @@ PluginWindow {
             required property var modelData
             property string pinPath: String(modelData.path || "")
             property bool imagePin: root.isImage(pinPath)
+            property bool videoPin: root.isVideo(pinPath)
             property real sourceWidth: pin.sourceSize.width > 0 ? pin.sourceSize.width : plugin.s(300)
             property real sourceHeight: pin.sourceSize.height > 0 ? pin.sourceSize.height : plugin.s(220)
             property real maxImageWidth: plugin.s(300)
             property real maxImageHeight: plugin.s(220)
             property real fitScale: Math.min(maxImageWidth / sourceWidth, maxImageHeight / sourceHeight)
 
-            x: Number(modelData.x) || (plugin.s(80) + (index % 3) * plugin.s(280))
-            y: Number(modelData.y) || (plugin.s(150) + Math.floor(index / 3) * plugin.s(230))
+            x: root.savedCoordinate(modelData.x, plugin.s(80) + (index % 3) * plugin.s(280), root.width - width)
+            y: root.savedCoordinate(modelData.y, plugin.s(150) + Math.floor(index / 3) * plugin.s(230), root.height - height)
             property real pinWidth: imagePin ? (Number(modelData.width) || sourceWidth * fitScale) : (Number(modelData.width) || plugin.s(300))
-            property real pinHeight: imagePin ? (Number(modelData.height) || sourceHeight * fitScale) : (Number(modelData.height) || plugin.s(70))
+            property real pinHeight: imagePin ? (Number(modelData.height) || sourceHeight * fitScale) : (Number(modelData.height) || plugin.s(videoPin ? 220 : 70))
             width: pinWidth
             height: pinHeight
 
@@ -315,13 +329,34 @@ PluginWindow {
                 }
             }
 
-            Text {
-                visible: !pinEntry.imagePin
-                width: parent.width
-                height: parent.height
+            Video {
+                id: video
+                visible: pinEntry.videoPin
+                anchors.fill: parent
+                source: visible ? root.urlFor(pinEntry.pinPath) : ""
+                autoPlay: true
+                loops: MediaPlayer.Infinite
+                muted: true
+                fillMode: VideoOutput.PreserveAspectFit
+            }
+
+            Rectangle {
+                id: fileCard
+                anchors.fill: parent
+                visible: (!pinEntry.imagePin && !pinEntry.videoPin) || pin.status === Image.Error || (pinEntry.videoPin && video.error !== MediaPlayer.NoError)
+                color: plugin.theme.surface0
+                radius: plugin.theme.borderRadius
+                border.width: plugin.s(1)
+                border.color: plugin.theme.surface2
+            }
+
+            PluginText {
+                visible: fileCard.visible
+                anchors.fill: parent
+                anchors.margins: plugin.s(10)
                 text: pinEntry.pinPath.split("/").pop()
-                color: "#f2f4f8"
-                font.pixelSize: plugin.s(18)
+                color: plugin.theme.text
+                font.pixelSize: plugin.s(16)
                 font.bold: true
                 elide: Text.ElideMiddle
                 verticalAlignment: Text.AlignVCenter

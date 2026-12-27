@@ -1,12 +1,13 @@
 import QtQuick
-import QtQuick.Dialogs as Dialogs
 import Quickshell
+import Quickshell.Io
 import qs.sdk
 
 PluginWindow {
     id: root
 
     property bool launched: false
+    property bool responseHandled: false
 
     width: 1
     height: 1
@@ -50,28 +51,55 @@ PluginWindow {
         plugin.setSetting("pinsJson", JSON.stringify(pins));
     }
 
+    function handlePortalLine(line) {
+        if (responseHandled || !String(line).includes("org.freedesktop.portal.Request.Response")) return;
+        responseHandled = true;
+        const match = String(line).match(/file:\/\/[^'"\s)>]+/);
+        if (match) saveSelectedFile(match[0]);
+        closePicker();
+    }
+
     Component.onCompleted: Qt.callLater(function() {
         if (!launched) {
             launched = true;
-            fileDialog.open();
+            portalCall.running = true;
         }
     })
 
-    Dialogs.FileDialog {
-        id: fileDialog
-        title: "Selecciona un archivo para fijar"
-        fileMode: Dialogs.FileDialog.OpenFile
-        currentFolder: String(root.plugin ? root.plugin.setting("pickerFolder", "file://" + (Quickshell.env("HOME") || "/")) : "file:///home")
-        nameFilters: ["Archivos compatibles (*.png *.jpg *.jpeg *.gif *.webp *.bmp *.svg)", "Todos los archivos (*)"]
-
-        onAccepted: {
-            root.saveSelectedFile(selectedFile);
-            if (root.plugin) root.plugin.setSetting("pickerFolder", String(currentFolder));
-            root.closePicker();
+    Process {
+        id: portalCall
+        command: [
+            "gdbus", "call", "--session",
+            "--dest", "org.freedesktop.portal.Desktop",
+            "--object-path", "/org/freedesktop/portal/desktop",
+            "--method", "org.freedesktop.portal.FileChooser.OpenFile",
+            "", root.plugin ? root.plugin.t("picker_title", "Choose a file to pin") : "Choose a file to pin", "{}"
+        ]
+        stdout: SplitParser {
+            onRead: line => {
+                const match = String(line).match(/\('(\/org\/freedesktop\/portal\/desktop\/request\/[^']+)'/);
+                if (match) {
+                    portalMonitor.command = [
+                        "gdbus", "monitor", "--session",
+                        "--dest", "org.freedesktop.portal.Desktop",
+                        "--object-path", match[1]
+                    ];
+                    portalMonitor.running = true;
+                } else if (String(line).length) {
+                    console.warn("Pinned Files: no se pudo abrir el selector Ski:", line);
+                    root.closePicker();
+                }
+            }
         }
-        onRejected: {
-            if (root.plugin) root.plugin.setSetting("pickerFolder", String(currentFolder));
-            root.closePicker();
+        onExited: code => {
+            if (code !== 0 && !root.responseHandled) root.closePicker();
+        }
+    }
+
+    Process {
+        id: portalMonitor
+        stdout: SplitParser {
+            onRead: line => root.handlePortalLine(line)
         }
     }
 }

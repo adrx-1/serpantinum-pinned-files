@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import QtMultimedia
 import qs.sdk
 
 SettingsPage {
@@ -31,7 +32,7 @@ SettingsPage {
 
     function addPin() {
         let next = pinItems.slice();
-        if (next.length >= 32) return;
+        if (next.length >= 32 || (next.length && !String(next[next.length - 1].path || "").trim())) return;
         next.push({ path: "", x: 80 + (next.length % 3) * 280, y: 150 + Math.floor(next.length / 3) * 230 });
         savePins(next);
     }
@@ -44,12 +45,17 @@ SettingsPage {
     }
 
     function urlFor(path) {
-        if (String(path).startsWith("file://")) return String(path);
-        return "file://" + encodeURI(String(path));
+        const value = String(path);
+        if (value.startsWith("file://")) return value;
+        return "file://" + value.split("/").map(part => encodeURIComponent(part)).join("/");
     }
 
     function isImage(path) {
         return /\.(png|jpe?g|gif|webp|bmp|svg)$/i.test(String(path));
+    }
+
+    function isVideo(path) {
+        return /\.mp4$/i.test(String(path));
     }
 
     function hasSelectedFiles() {
@@ -70,11 +76,10 @@ SettingsPage {
         }
     }
 
-    Text {
+    PluginText {
         Layout.fillWidth: true
-        text: "Archivos fijados"
-        color: ThemeBackend.text
-        font.family: ThemeBackend.fontFamily
+        text: plugin.t("settings_title", "Pinned files")
+        color: plugin.theme.text
         font.pixelSize: plugin.s(18)
         font.bold: true
     }
@@ -82,16 +87,15 @@ SettingsPage {
     PluginCard {
         Layout.fillWidth: true
         implicitHeight: intro.implicitHeight + plugin.s(24)
-        baseColor: Qt.alpha(ThemeBackend.surface1, 0.28)
+        baseColor: Qt.alpha(plugin.theme.surface1, 0.28)
 
-        Text {
+        PluginText {
             id: intro
             anchors.fill: parent
             anchors.margins: plugin.s(12)
-            text: "Elige imágenes o GIFs con el explorador del sistema. Cada archivo se mostrará como una ventana flotante en el escritorio; puedes añadir hasta 32."
-            color: ThemeBackend.subtext0
-            font.family: ThemeBackend.fontFamily
-            font.pixelSize: plugin.s(12)
+            text: plugin.t("settings_intro", "Choose images, GIFs or MP4 videos with the system file picker. Each file appears as a floating desktop window; add up to 32.")
+            color: plugin.theme.subtext0
+                font.pixelSize: plugin.s(12)
             wrapMode: Text.Wrap
             verticalAlignment: Text.AlignVCenter
         }
@@ -106,7 +110,7 @@ SettingsPage {
             required property var modelData
             Layout.fillWidth: true
             implicitHeight: plugin.s(96)
-            baseColor: Qt.alpha(ThemeBackend.surface1, 0.32)
+            baseColor: Qt.alpha(plugin.theme.surface1, 0.32)
 
             property string pinPath: modelData.path || ""
 
@@ -118,10 +122,10 @@ SettingsPage {
                 Rectangle {
                     Layout.preferredWidth: plugin.s(72)
                     Layout.preferredHeight: plugin.s(72)
-                    radius: ThemeBackend.borderRadius
-                    color: Qt.alpha(ThemeBackend.surface2, 0.45)
+                    radius: plugin.theme.borderRadius
+                    color: Qt.alpha(plugin.theme.surface2, 0.45)
                     border.width: 1
-                    border.color: Qt.alpha(ThemeBackend.surface2, 0.7)
+                    border.color: Qt.alpha(plugin.theme.surface2, 0.7)
                     clip: true
 
                     AnimatedImage {
@@ -133,14 +137,24 @@ SettingsPage {
                         asynchronous: true
                     }
 
-                    Text {
+                    Video {
+                        anchors.fill: parent
+                        anchors.margins: plugin.s(3)
+                        visible: root.isVideo(pinRow.pinPath)
+                        source: visible ? root.urlFor(pinRow.pinPath) : ""
+                        autoPlay: true
+                        loops: MediaPlayer.Infinite
+                        muted: true
+                        fillMode: VideoOutput.PreserveAspectCrop
+                    }
+
+                    PluginText {
                         anchors.fill: parent
                         anchors.margins: plugin.s(6)
-                        visible: !root.isImage(pinRow.pinPath)
-                        text: pinRow.pinPath.length ? pinRow.pinPath.split("/").pop() : "Sin archivo"
-                        color: ThemeBackend.subtext0
-                        font.family: ThemeBackend.fontFamily
-                        font.pixelSize: plugin.s(9)
+                        visible: !root.isImage(pinRow.pinPath) && !root.isVideo(pinRow.pinPath)
+                        text: pinRow.pinPath.length ? pinRow.pinPath.split("/").pop() : plugin.t("no_file", "No file")
+                        color: plugin.theme.subtext0
+                                        font.pixelSize: plugin.s(9)
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
                         wrapMode: Text.Wrap
@@ -152,12 +166,11 @@ SettingsPage {
                     Layout.fillWidth: true
                     spacing: plugin.s(6)
 
-                    Text {
+                    PluginText {
                         Layout.fillWidth: true
-                        text: pinRow.pinPath.length ? pinRow.pinPath : "Selecciona una imagen, GIF u otro archivo"
-                        color: pinRow.pinPath.length ? ThemeBackend.text : ThemeBackend.subtext0
-                        font.family: ThemeBackend.fontFamily
-                        font.pixelSize: plugin.s(11)
+                        text: pinRow.pinPath.length ? pinRow.pinPath : plugin.t("select_file", "Choose an image, GIF, video or other file")
+                        color: pinRow.pinPath.length ? plugin.theme.text : plugin.theme.subtext0
+                                        font.pixelSize: plugin.s(11)
                         elide: Text.ElideMiddle
                     }
 
@@ -166,13 +179,13 @@ SettingsPage {
                         spacing: plugin.s(8)
 
                         PluginButton {
-                            text: pinRow.pinPath.length ? "Cambiar archivo" : "Elegir archivo"
+                            text: pinRow.pinPath.length ? plugin.t("change_file", "Change file") : plugin.t("choose_file", "Choose file")
                             icon: "󰉋"
                             onClicked: root.chooseFile(pinRow.index)
                         }
 
                         PluginButton {
-                            text: "Quitar"
+                            text: plugin.t("remove_file", "Remove")
                             visible: root.pinItems.length > 1 || pinRow.pinPath.length > 0
                             onClicked: root.removePin(pinRow.index)
                         }
@@ -187,14 +200,14 @@ SettingsPage {
         spacing: plugin.s(8)
 
         PluginButton {
-            text: "Añadir archivo"
+            text: plugin.t("add_file", "Add file")
             icon: "󰐕"
             visible: root.pinItems.length < 32
-            onClicked: root.chooseFile(root.pinItems.length - 1)
+            onClicked: { root.addPin(); root.chooseFile(root.pinItems.length - 1); }
         }
 
         PluginButton {
-            text: "Mostrar u ocultar en el escritorio"
+            text: plugin.t("toggle_pins", "Show or hide desktop pins")
             onClicked: root.plugin.windows.toggle("pins")
         }
     }
