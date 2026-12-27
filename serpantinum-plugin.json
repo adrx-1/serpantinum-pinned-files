@@ -5,26 +5,15 @@
   "version": "0.4.9",
   "description": "Add transparent, movable and resizable file previews to the desktop.",
   "license": "MIT",
+  "homepage": "https://github.com/adrx-1/serpantinum-pinned-files",
   "api": 1,
   "icon": "󰈙",
-  "tags": [
-    "desktop",
-    "files",
-    "images",
-    "widgets"
-  ],
+  "tags": ["desktop", "files", "images", "widgets"],
   "contributes": {
     "windows": [
-      {
-        "id": "pins",
-        "file": "PinnedFile.qml",
-        "autostart": true,
-        "perScreen": false
-      }
+      { "id": "pins", "file": "PinnedFile.qml", "autostart": true, "perScreen": false }
     ],
     "settings": "PinsSettings.qml"
   },
-  "authors": [
-    "adrx-1"
-  ]
+  "authors": ["adrx-1"]
 }
