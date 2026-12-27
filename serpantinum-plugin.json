@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "vam.pinned-files",
   "name": "Pinned Files",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Add transparent, movable and resizable file previews to the desktop.",
   "license": "MIT",
   "api": 1,
@@ -33,5 +33,6 @@
   "authors": [
     "adrx-1"
   ],
-  "homepage": "https://github.com/adrx-1/serpantinum-pinned-files"
+  "homepage": "https://github.com/adrx-1/serpantinum-pinned-files",
+  "i18n": "i18n"
 }
