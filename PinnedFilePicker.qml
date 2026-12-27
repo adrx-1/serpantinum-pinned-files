@@ -1,19 +1,16 @@
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Controls as Controls
 import QtQuick.Layouts
 import Qt.labs.folderlistmodel
 import Quickshell
 import qs.sdk
-
-Popup {
+Controls.Popup {
     id: picker
-
     property var plugin: null
     property url currentFolder: "file://" + (Quickshell.env("HOME") || "/")
     property url selectedFile: ""
     property real unitSize: plugin ? plugin.s(1) : 1
     signal fileSelected(string path)
-
     parent: Overlay.overlay
     x: parent ? Math.max(0, (parent.width - width) / 2) : 0
     y: parent ? Math.max(0, (parent.height - height) / 2) : 0
@@ -22,33 +19,28 @@ Popup {
     padding: scale * 14
     modal: true
     dim: true
-    closePolicy: Popup.CloseOnEscape
-
+    closePolicy: Controls.Popup.CloseOnEscape
     function setFolder(path) {
         let value = String(path);
         if (!value.startsWith("file://")) value = "file://" + encodeURI(value);
         currentFolder = value;
         selectedFile = "";
     }
-
     function goUp() {
         let path = decodeURIComponent(String(currentFolder).replace(/^file:\/\//, ""));
         while (path.length > 1 && path.endsWith("/")) path = path.slice(0, -1);
         const slash = path.lastIndexOf("/");
         setFolder(slash <= 0 ? "/" : path.slice(0, slash));
     }
-
     function localPath(url) {
         return decodeURIComponent(String(url).replace(/^file:\/\//, ""));
     }
-
     background: Rectangle {
         radius: ThemeBackend.borderRadius
         color: ThemeBackend.base
         border.width: 1
         border.color: ThemeBackend.surface2
     }
-
     FolderListModel {
         id: files
         folder: picker.currentFolder
@@ -58,10 +50,8 @@ Popup {
         sortField: FolderListModel.Name
         sortReversed: false
     }
-
     contentItem: ColumnLayout {
         spacing: picker.unitSize * 10
-
         RowLayout {
             Layout.fillWidth: true
             Text {
@@ -78,7 +68,6 @@ Popup {
                 onClicked: picker.close()
             }
         }
-
         RowLayout {
             Layout.fillWidth: true
             PluginButton {
@@ -103,14 +92,12 @@ Popup {
                 horizontalAlignment: Text.AlignRight
             }
         }
-
         Rectangle {
             Layout.fillWidth: true
             Layout.fillHeight: true
             radius: ThemeBackend.borderRadius
             color: ThemeBackend.mantle
             clip: true
-
             ListView {
                 id: fileList
                 anchors.fill: parent
@@ -118,7 +105,6 @@ Popup {
                 spacing: picker.unitSize * 3
                 model: files
                 clip: true
-
                 delegate: Rectangle {
                     required property int index
                     required property string fileName
@@ -128,19 +114,16 @@ Popup {
                     height: picker.unitSize * 38
                     radius: ThemeBackend.borderRadius
                     color: picker.selectedFile === fileURL ? ThemeBackend.surface1 : "transparent"
-
                     RowLayout {
                         anchors.fill: parent
                         anchors.leftMargin: picker.unitSize * 10
                         anchors.rightMargin: picker.unitSize * 10
                         spacing: picker.unitSize * 8
-
                         Text {
                             text: fileIsDir ? "󰉋" : "󰈔"
                             color: fileIsDir ? ThemeBackend.blue : ThemeBackend.subtext0
                             font.pixelSize: picker.unitSize * 15
                         }
-
                         Text {
                             Layout.fillWidth: true
                             text: fileName
@@ -149,7 +132,6 @@ Popup {
                             font.pixelSize: picker.unitSize * 12
                             elide: Text.ElideMiddle
                         }
-
                         Text {
                             visible: picker.selectedFile === fileURL
                             text: "Seleccionado"
@@ -158,7 +140,6 @@ Popup {
                             font.pixelSize: picker.unitSize * 10
                         }
                     }
-
                     MouseArea {
                         anchors.fill: parent
                         onClicked: {
@@ -175,7 +156,6 @@ Popup {
                         }
                     }
                 }
-
                 Text {
                     anchors.centerIn: parent
                     visible: files.count === 0
@@ -186,7 +166,6 @@ Popup {
                 }
             }
         }
-
         RowLayout {
             Layout.fillWidth: true
             Text {
