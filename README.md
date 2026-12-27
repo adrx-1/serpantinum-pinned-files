@@ -12,7 +12,7 @@ serpantinum plugin link /path/to/serpantinum-pinned-files
 
 Open **Settings → Plugins → Pinned Files**. Paste an absolute path into a row and press Enter, for example `/home/you/Pictures/reference.gif`. Use **Añadir otro archivo** or the new blank row to add another one.
 
-Right-click any pinned item to close the overlay. Reopen all pins with:
+A right-click without dragging has no effect. Use the settings button to show or hide all pins, or run:
 
 ```sh
 serpantinum plugin window vam.pinned-files pins toggle
@@ -26,4 +26,6 @@ serpantinum plugin logs vam.pinned-files -f
 
 ## Publish
 
-A public GitHub repository with these files at its root and a preview image is required. Submit the repository through Serpantinum's plugin submission form; listing requires maintainer approval.
+Source repository: https://github.com/adrx-1/serpantinum-pinned-files
+
+Marketplace submission uses Serpantinum's plugin submission form and requires maintainer approval.
