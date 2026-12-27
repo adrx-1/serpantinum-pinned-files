@@ -23,33 +23,11 @@ SettingsPage {
         plugin.setSetting("pinsJson", JSON.stringify(next));
     }
 
-    function setPath(index, path) {
-        let next = pinItems.slice();
-        let item = Object.assign({}, next[index] || {});
-        item.path = String(path).trim();
-        if (item.x === undefined) item.x = 80 + (index % 3) * 280;
-        if (item.y === undefined) item.y = 150 + Math.floor(index / 3) * 230;
-        next[index] = item;
-        if (item.path.length && index === next.length - 1 && next.length < 32)
-            next.push({ path: "", x: 80 + (next.length % 3) * 280, y: 150 + Math.floor(next.length / 3) * 230 });
-        savePins(next);
-    }
-
     function chooseFile(index) {
-        filePickerTargetIndex = index;
-        filePicker.open();
+        if (!plugin) return;
+        plugin.setSetting("pendingPickerIndex", String(index));
+        plugin.windows.open("file-picker");
     }
-
-    PinnedFilePicker {
-        id: filePicker
-        plugin: root.plugin
-        onFileSelected: function(path) {
-            if (filePickerTargetIndex >= 0 && path.length)
-                root.setPath(filePickerTargetIndex, path);
-        }
-    }
-
-    property int filePickerTargetIndex: -1
 
     function addPin() {
         let next = pinItems.slice();
@@ -96,16 +74,27 @@ SettingsPage {
         Layout.fillWidth: true
         text: "Archivos fijados"
         color: ThemeBackend.text
+        font.family: ThemeBackend.fontFamily
         font.pixelSize: plugin.s(18)
         font.bold: true
     }
 
-    Text {
+    PluginCard {
         Layout.fillWidth: true
-        text: "Pulsa «Elegir archivo» para abrir el explorador y seleccionar un archivo. En el escritorio, arrastra con el botón izquierdo para mover y con el derecho para cambiar el tamaño. El clic derecho sin arrastrar no oculta los archivos. Usa el botón de abajo para mostrar u ocultar la capa completa. Puedes fijar hasta 32 archivos."
-        color: ThemeBackend.subtext0
-        font.pixelSize: plugin.s(12)
-        wrapMode: Text.Wrap
+        implicitHeight: intro.implicitHeight + plugin.s(24)
+        baseColor: Qt.alpha(ThemeBackend.surface1, 0.28)
+
+        Text {
+            id: intro
+            anchors.fill: parent
+            anchors.margins: plugin.s(12)
+            text: "Elige imágenes o GIFs con el explorador del sistema. Cada archivo se mostrará como una ventana flotante en el escritorio; puedes añadir hasta 32."
+            color: ThemeBackend.subtext0
+            font.family: ThemeBackend.fontFamily
+            font.pixelSize: plugin.s(12)
+            wrapMode: Text.Wrap
+            verticalAlignment: Text.AlignVCenter
+        }
     }
 
     Repeater {
@@ -116,26 +105,28 @@ SettingsPage {
             required property int index
             required property var modelData
             Layout.fillWidth: true
-            implicitHeight: plugin.s(146)
-            baseColor: ThemeBackend.surface0
+            implicitHeight: plugin.s(96)
+            baseColor: Qt.alpha(ThemeBackend.surface1, 0.32)
 
             property string pinPath: modelData.path || ""
 
             RowLayout {
                 anchors.fill: parent
                 anchors.margins: plugin.s(10)
-                spacing: plugin.s(10)
+                spacing: plugin.s(12)
 
                 Rectangle {
-                    Layout.preferredWidth: plugin.s(118)
-                    Layout.preferredHeight: plugin.s(118)
-                    radius: plugin.s(8)
-                    color: ThemeBackend.mantle
+                    Layout.preferredWidth: plugin.s(72)
+                    Layout.preferredHeight: plugin.s(72)
+                    radius: ThemeBackend.borderRadius
+                    color: Qt.alpha(ThemeBackend.surface2, 0.45)
+                    border.width: 1
+                    border.color: Qt.alpha(ThemeBackend.surface2, 0.7)
                     clip: true
 
                     AnimatedImage {
                         anchors.fill: parent
-                        anchors.margins: plugin.s(4)
+                        anchors.margins: plugin.s(3)
                         visible: root.isImage(pinRow.pinPath)
                         source: visible && pinRow.pinPath.length ? root.urlFor(pinRow.pinPath) : ""
                         fillMode: Image.PreserveAspectFit
@@ -144,11 +135,12 @@ SettingsPage {
 
                     Text {
                         anchors.fill: parent
-                        anchors.margins: plugin.s(8)
+                        anchors.margins: plugin.s(6)
                         visible: !root.isImage(pinRow.pinPath)
-                        text: pinRow.pinPath.length ? pinRow.pinPath.split("/").pop() : "Vista previa"
-                        color: ThemeBackend.text
-                        font.pixelSize: plugin.s(12)
+                        text: pinRow.pinPath.length ? pinRow.pinPath.split("/").pop() : "Sin archivo"
+                        color: ThemeBackend.subtext0
+                        font.family: ThemeBackend.fontFamily
+                        font.pixelSize: plugin.s(9)
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
                         wrapMode: Text.Wrap
@@ -160,13 +152,21 @@ SettingsPage {
                     Layout.fillWidth: true
                     spacing: plugin.s(6)
 
+                    Text {
+                        Layout.fillWidth: true
+                        text: pinRow.pinPath.length ? pinRow.pinPath : "Selecciona una imagen, GIF u otro archivo"
+                        color: pinRow.pinPath.length ? ThemeBackend.text : ThemeBackend.subtext0
+                        font.family: ThemeBackend.fontFamily
+                        font.pixelSize: plugin.s(11)
+                        elide: Text.ElideMiddle
+                    }
+
                     RowLayout {
                         Layout.fillWidth: true
-                        spacing: plugin.s(6)
+                        spacing: plugin.s(8)
 
                         PluginButton {
-                            Layout.fillWidth: true
-                            text: pinRow.pinPath.length ? "Cambiar archivo…" : "Elegir archivo…"
+                            text: pinRow.pinPath.length ? "Cambiar archivo" : "Elegir archivo"
                             icon: "󰉋"
                             onClicked: root.chooseFile(pinRow.index)
                         }
@@ -177,30 +177,25 @@ SettingsPage {
                             onClicked: root.removePin(pinRow.index)
                         }
                     }
-
-                    Text {
-                        Layout.fillWidth: true
-                        text: pinRow.pinPath.length ? pinRow.pinPath : "Ningún archivo seleccionado"
-                        color: ThemeBackend.subtext0
-                        font.pixelSize: plugin.s(10)
-                        elide: Text.ElideMiddle
-                    }
                 }
             }
         }
     }
 
-    PluginButton {
-        Layout.alignment: Qt.AlignLeft
-        text: "Mostrar u ocultar archivos fijados"
-        onClicked: root.plugin.windows.toggle("pins")
-    }
+    RowLayout {
+        Layout.fillWidth: true
+        spacing: plugin.s(8)
 
-    PluginButton {
-        Layout.alignment: Qt.AlignLeft
-        text: "Añadir otro archivo"
-        icon: "󰐕"
-        visible: root.pinItems.length < 32
-        onClicked: root.addPin()
+        PluginButton {
+            text: "Añadir archivo"
+            icon: "󰐕"
+            visible: root.pinItems.length < 32
+            onClicked: root.chooseFile(root.pinItems.length - 1)
+        }
+
+        PluginButton {
+            text: "Mostrar u ocultar en el escritorio"
+            onClicked: root.plugin.windows.toggle("pins")
+        }
     }
 }
