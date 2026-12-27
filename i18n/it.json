@@ -1,0 +1,12 @@
+{
+  "settings_title": "File fissati",
+  "settings_intro": "Scegli immagini, GIF o video MP4 con il selettore di file del sistema. Ogni file viene mostrato in una finestra mobile sul desktop; puoi aggiungerne fino a 32.",
+  "select_file": "Scegli un'immagine, una GIF, un video o un altro file",
+  "no_file": "Nessun file",
+  "change_file": "Cambia file",
+  "choose_file": "Scegli file",
+  "remove_file": "Rimuovi",
+  "add_file": "Aggiungi file",
+  "toggle_pins": "Mostra o nascondi i file fissati sul desktop",
+  "picker_title": "Scegli un file da fissare"
+}

@@ -1,0 +1,12 @@
+{
+  "settings_title": "Bərkidilmiş fayllar",
+  "settings_intro": "Sistem fayl seçicisi ilə şəkillər, GIF-lər və ya MP4 videoları seçin. Hər fayl masaüstündə üzən pəncərə kimi göstərilir; 32-yə qədər fayl əlavə edə bilərsiniz.",
+  "select_file": "Şəkil, GIF, video və ya başqa fayl seçin",
+  "no_file": "Fayl yoxdur",
+  "change_file": "Faylı dəyişdir",
+  "choose_file": "Fayl seç",
+  "remove_file": "Sil",
+  "add_file": "Fayl əlavə et",
+  "toggle_pins": "Masaüstündə bərkidilmiş faylları göstər və ya gizlət",
+  "picker_title": "Bərkitmək üçün fayl seçin"
+}

@@ -1,0 +1,12 @@
+{
+  "settings_title": "Ficheiros fixados",
+  "settings_intro": "Escolha imagens, GIFs ou vídeos MP4 com o seletor de ficheiros do sistema. Cada ficheiro aparece numa janela flutuante no ambiente de trabalho; pode adicionar até 32.",
+  "select_file": "Escolher uma imagem, GIF, vídeo ou outro ficheiro",
+  "no_file": "Sem ficheiro",
+  "change_file": "Alterar ficheiro",
+  "choose_file": "Escolher ficheiro",
+  "remove_file": "Remover",
+  "add_file": "Adicionar ficheiro",
+  "toggle_pins": "Mostrar ou ocultar ficheiros fixados no ambiente de trabalho",
+  "picker_title": "Escolha um ficheiro para fixar"
+}

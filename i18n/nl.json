@@ -1,0 +1,12 @@
+{
+  "settings_title": "Vastgezette bestanden",
+  "settings_intro": "Kies afbeeldingen, GIF's of MP4-video's met de systeembestandskiezer. Elk bestand verschijnt als een zwevend venster op het bureaublad; je kunt er maximaal 32 toevoegen.",
+  "select_file": "Kies een afbeelding, GIF, video of ander bestand",
+  "no_file": "Geen bestand",
+  "change_file": "Bestand wijzigen",
+  "choose_file": "Bestand kiezen",
+  "remove_file": "Verwijderen",
+  "add_file": "Bestand toevoegen",
+  "toggle_pins": "Vastgezette bestanden op het bureaublad tonen of verbergen",
+  "picker_title": "Kies een bestand om vast te zetten"
+}

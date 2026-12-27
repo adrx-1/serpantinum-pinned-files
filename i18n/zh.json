@@ -1,0 +1,12 @@
+{
+  "settings_title": "固定文件",
+  "settings_intro": "使用系统文件选择器选择图片、GIF 或 MP4 视频。每个文件都会以浮动窗口的形式显示在桌面上；最多可添加 32 个文件。",
+  "select_file": "选择图片、GIF、视频或其他文件",
+  "no_file": "没有文件",
+  "change_file": "更换文件",
+  "choose_file": "选择文件",
+  "remove_file": "移除",
+  "add_file": "添加文件",
+  "toggle_pins": "显示或隐藏桌面上的固定文件",
+  "picker_title": "选择要固定的文件"
+}

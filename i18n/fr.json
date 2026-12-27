@@ -1,0 +1,12 @@
+{
+  "settings_title": "Fichiers épinglés",
+  "settings_intro": "Choisissez des images, des GIF ou des vidéos MP4 avec le sélecteur de fichiers du système. Chaque fichier s'affiche dans une fenêtre flottante sur le bureau ; vous pouvez en ajouter jusqu'à 32.",
+  "select_file": "Choisir une image, un GIF, une vidéo ou un autre fichier",
+  "no_file": "Aucun fichier",
+  "change_file": "Changer de fichier",
+  "choose_file": "Choisir un fichier",
+  "remove_file": "Retirer",
+  "add_file": "Ajouter un fichier",
+  "toggle_pins": "Afficher ou masquer les fichiers épinglés sur le bureau",
+  "picker_title": "Choisir un fichier à épingler"
+}

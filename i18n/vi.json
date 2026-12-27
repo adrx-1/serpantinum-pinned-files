@@ -1,0 +1,12 @@
+{
+  "settings_title": "Tệp đã ghim",
+  "settings_intro": "Chọn hình ảnh, GIF hoặc video MP4 bằng trình chọn tệp của hệ thống. Mỗi tệp xuất hiện dưới dạng cửa sổ nổi trên màn hình nền; bạn có thể thêm tối đa 32 tệp.",
+  "select_file": "Chọn hình ảnh, GIF, video hoặc tệp khác",
+  "no_file": "Không có tệp",
+  "change_file": "Đổi tệp",
+  "choose_file": "Chọn tệp",
+  "remove_file": "Xóa",
+  "add_file": "Thêm tệp",
+  "toggle_pins": "Hiện hoặc ẩn các tệp đã ghim trên màn hình nền",
+  "picker_title": "Chọn tệp cần ghim"
+}

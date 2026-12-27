@@ -1,0 +1,12 @@
+{
+  "settings_title": "File yang disematkan",
+  "settings_intro": "Pilih gambar, GIF, atau video MP4 menggunakan pemilih file sistem. Setiap file tampil sebagai jendela mengambang di desktop; Anda dapat menambahkan hingga 32 file.",
+  "select_file": "Pilih gambar, GIF, video, atau file lain",
+  "no_file": "Tidak ada file",
+  "change_file": "Ubah file",
+  "choose_file": "Pilih file",
+  "remove_file": "Hapus",
+  "add_file": "Tambahkan file",
+  "toggle_pins": "Tampilkan atau sembunyikan file yang disematkan di desktop",
+  "picker_title": "Pilih file untuk disematkan"
+}

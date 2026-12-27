@@ -1,0 +1,12 @@
+{
+  "settings_title": "Przypięte pliki",
+  "settings_intro": "Wybierz obrazy, pliki GIF lub filmy MP4 za pomocą systemowego selektora plików. Każdy plik pojawi się na pulpicie jako pływające okno; możesz dodać maksymalnie 32 pliki.",
+  "select_file": "Wybierz obraz, GIF, film lub inny plik",
+  "no_file": "Brak pliku",
+  "change_file": "Zmień plik",
+  "choose_file": "Wybierz plik",
+  "remove_file": "Usuń",
+  "add_file": "Dodaj plik",
+  "toggle_pins": "Pokaż lub ukryj przypięte pliki na pulpicie",
+  "picker_title": "Wybierz plik do przypięcia"
+}

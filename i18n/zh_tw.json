@@ -1,0 +1,12 @@
+{
+  "settings_title": "釘選檔案",
+  "settings_intro": "使用系統檔案選擇器選擇圖片、GIF 或 MP4 影片。每個檔案都會以浮動視窗的形式顯示在桌面上；最多可新增 32 個檔案。",
+  "select_file": "選擇圖片、GIF、影片或其他檔案",
+  "no_file": "沒有檔案",
+  "change_file": "變更檔案",
+  "choose_file": "選擇檔案",
+  "remove_file": "移除",
+  "add_file": "新增檔案",
+  "toggle_pins": "顯示或隱藏桌面上的釘選檔案",
+  "picker_title": "選擇要釘選的檔案"
+}

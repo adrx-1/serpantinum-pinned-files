@@ -1,0 +1,12 @@
+{
+  "settings_title": "Sabitlenmiş dosyalar",
+  "settings_intro": "Sistemin dosya seçicisiyle resim, GIF veya MP4 video seçin. Her dosya masaüstünde yüzen bir pencere olarak görünür; en fazla 32 dosya ekleyebilirsiniz.",
+  "select_file": "Resim, GIF, video veya başka bir dosya seçin",
+  "no_file": "Dosya yok",
+  "change_file": "Dosyayı değiştir",
+  "choose_file": "Dosya seç",
+  "remove_file": "Kaldır",
+  "add_file": "Dosya ekle",
+  "toggle_pins": "Masaüstündeki sabitlenmiş dosyaları göster veya gizle",
+  "picker_title": "Sabitlemek için dosya seçin"
+}

@@ -1,0 +1,12 @@
+{
+  "settings_title": "Angeheftete Dateien",
+  "settings_intro": "Wähle Bilder, GIFs oder MP4-Videos mit der Dateiauswahl des Systems aus. Jede Datei wird als schwebendes Fenster auf dem Desktop angezeigt; du kannst bis zu 32 Dateien hinzufügen.",
+  "select_file": "Bild, GIF, Video oder andere Datei auswählen",
+  "no_file": "Keine Datei",
+  "change_file": "Datei ändern",
+  "choose_file": "Datei auswählen",
+  "remove_file": "Entfernen",
+  "add_file": "Datei hinzufügen",
+  "toggle_pins": "Angeheftete Dateien auf dem Desktop anzeigen oder ausblenden",
+  "picker_title": "Datei zum Anheften auswählen"
+}

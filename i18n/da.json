@@ -1,0 +1,12 @@
+{
+  "settings_title": "Fastgjorte filer",
+  "settings_intro": "Vælg billeder, GIF'er eller MP4-videoer med systemets filvælger. Hver fil vises som et flydende vindue på skrivebordet; du kan tilføje op til 32.",
+  "select_file": "Vælg et billede, en GIF, en video eller en anden fil",
+  "no_file": "Ingen fil",
+  "change_file": "Skift fil",
+  "choose_file": "Vælg fil",
+  "remove_file": "Fjern",
+  "add_file": "Tilføj fil",
+  "toggle_pins": "Vis eller skjul fastgjorte filer på skrivebordet",
+  "picker_title": "Vælg en fil, der skal fastgøres"
+}

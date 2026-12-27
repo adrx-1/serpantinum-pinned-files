@@ -1,0 +1,12 @@
+{
+  "settings_title": "Prikvačene datoteke",
+  "settings_intro": "Odaberite slike, GIF-ove ili MP4 videozapise pomoću sistemskog birača datoteka. Svaka se datoteka prikazuje kao plutajući prozor na radnoj površini; možete dodati do 32 datoteke.",
+  "select_file": "Odaberite sliku, GIF, videozapis ili drugu datoteku",
+  "no_file": "Nema datoteke",
+  "change_file": "Promijeni datoteku",
+  "choose_file": "Odaberi datoteku",
+  "remove_file": "Ukloni",
+  "add_file": "Dodaj datoteku",
+  "toggle_pins": "Prikaži ili sakrij prikvačene datoteke na radnoj površini",
+  "picker_title": "Odaberite datoteku za prikvačivanje"
+}
