@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Dialogs
 import qs.sdk
 
 SettingsPage {
@@ -33,6 +34,25 @@ SettingsPage {
         if (item.path.length && index === next.length - 1 && next.length < 32)
             next.push({ path: "", x: 80 + (next.length % 3) * 280, y: 150 + Math.floor(next.length / 3) * 230 });
         savePins(next);
+    }
+
+    function chooseFile(index) {
+        fileDialog.targetIndex = index;
+        fileDialog.open();
+    }
+
+    FileDialog {
+        id: fileDialog
+        title: "Selecciona una imagen o archivo"
+        fileMode: FileDialog.OpenFile
+        nameFilters: ["Todos los archivos (*)"]
+        property int targetIndex: -1
+
+        onAccepted: {
+            if (targetIndex < 0 || !selectedFile) return;
+            const path = selectedFile.toLocalFile();
+            if (path.length) root.setPath(targetIndex, path);
+        }
     }
 
     function addPin() {
@@ -76,7 +96,7 @@ SettingsPage {
 
     Text {
         Layout.fillWidth: true
-        text: "Añade una ruta para ver su vista previa. En el escritorio, arrastra con el botón izquierdo para mover y con el derecho para cambiar el tamaño. El clic derecho sin arrastrar no oculta los archivos. Usa el botón de abajo para mostrar u ocultar la capa completa. Puedes fijar hasta 32 archivos."
+        text: "Pulsa «Elegir archivo» para abrir el explorador y seleccionar un archivo. En el escritorio, arrastra con el botón izquierdo para mover y con el derecho para cambiar el tamaño. El clic derecho sin arrastrar no oculta los archivos. Usa el botón de abajo para mostrar u ocultar la capa completa. Puedes fijar hasta 32 archivos."
         color: ThemeBackend.subtext0
         font.pixelSize: plugin.s(12)
         wrapMode: Text.Wrap
@@ -134,37 +154,30 @@ SettingsPage {
                     Layout.fillWidth: true
                     spacing: plugin.s(6)
 
-                    Text {
-                        Layout.fillWidth: true
-                        text: "Ruta del archivo"
-                        color: ThemeBackend.text
-                        font.pixelSize: plugin.s(12)
-                    }
-
-                    PluginInput {
-                        id: pathInput
-                        Layout.fillWidth: true
-                        plugin: root.plugin
-                        text: pinRow.pinPath
-                        placeholderText: "/ruta/a/imagen.gif"
-                        onAccepted: root.setPath(pinRow.index, text)
-                        onHasFocusChanged: if (!hasFocus && text.trim() !== pinRow.pinPath) root.setPath(pinRow.index, text)
-                    }
-
                     RowLayout {
                         Layout.fillWidth: true
-                        Text {
+                        spacing: plugin.s(6)
+
+                        PluginButton {
                             Layout.fillWidth: true
-                            text: pinRow.pinPath.length ? pinRow.pinPath.split("/").pop() : "Escribe o pega una ruta y pulsa Intro"
-                            color: ThemeBackend.subtext0
-                            font.pixelSize: plugin.s(10)
-                            elide: Text.ElideMiddle
+                            text: pinRow.pinPath.length ? "Cambiar archivo…" : "Elegir archivo…"
+                            icon: "󰉋"
+                            onClicked: root.chooseFile(pinRow.index)
                         }
+
                         PluginButton {
                             text: "Quitar"
                             visible: root.pinItems.length > 1 || pinRow.pinPath.length > 0
                             onClicked: root.removePin(pinRow.index)
                         }
+                    }
+
+                    Text {
+                        Layout.fillWidth: true
+                        text: pinRow.pinPath.length ? pinRow.pinPath : "Ningún archivo seleccionado"
+                        color: ThemeBackend.subtext0
+                        font.pixelSize: plugin.s(10)
+                        elide: Text.ElideMiddle
                     }
                 }
             }
