@@ -1,6 +1,5 @@
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Dialogs
 import qs.sdk
 
 SettingsPage {
@@ -37,23 +36,20 @@ SettingsPage {
     }
 
     function chooseFile(index) {
-        fileDialog.targetIndex = index;
-        fileDialog.open();
+        filePickerTargetIndex = index;
+        filePicker.open();
     }
 
-    FileDialog {
-        id: fileDialog
-        title: "Selecciona una imagen o archivo"
-        fileMode: FileDialog.OpenFile
-        nameFilters: ["Todos los archivos (*)"]
-        property int targetIndex: -1
-
-        onAccepted: {
-            if (targetIndex < 0 || !selectedFile) return;
-            const path = selectedFile.toLocalFile();
-            if (path.length) root.setPath(targetIndex, path);
+    PinnedFilePicker {
+        id: filePicker
+        plugin: root.plugin
+        onFileSelected: function(path) {
+            if (filePickerTargetIndex >= 0 && path.length)
+                root.setPath(filePickerTargetIndex, path);
         }
     }
+
+    property int filePickerTargetIndex: -1
 
     function addPin() {
         let next = pinItems.slice();
@@ -99,7 +95,7 @@ SettingsPage {
     Text {
         Layout.fillWidth: true
         text: "Archivos fijados"
-        color: "#F2E8DA"
+        color: ThemeBackend.text
         font.pixelSize: plugin.s(18)
         font.bold: true
     }
@@ -107,7 +103,7 @@ SettingsPage {
     Text {
         Layout.fillWidth: true
         text: "Pulsa «Elegir archivo» para abrir el explorador y seleccionar un archivo. En el escritorio, arrastra con el botón izquierdo para mover y con el derecho para cambiar el tamaño. El clic derecho sin arrastrar no oculta los archivos. Usa el botón de abajo para mostrar u ocultar la capa completa. Puedes fijar hasta 32 archivos."
-        color: "#C6B8A7"
+        color: ThemeBackend.subtext0
         font.pixelSize: plugin.s(12)
         wrapMode: Text.Wrap
     }
@@ -121,7 +117,7 @@ SettingsPage {
             required property var modelData
             Layout.fillWidth: true
             implicitHeight: plugin.s(146)
-            baseColor: "#302722"
+            baseColor: ThemeBackend.surface0
 
             property string pinPath: modelData.path || ""
 
@@ -134,7 +130,7 @@ SettingsPage {
                     Layout.preferredWidth: plugin.s(118)
                     Layout.preferredHeight: plugin.s(118)
                     radius: plugin.s(8)
-                    color: "#211C19"
+                    color: ThemeBackend.mantle
                     clip: true
 
                     AnimatedImage {
@@ -151,7 +147,7 @@ SettingsPage {
                         anchors.margins: plugin.s(8)
                         visible: !root.isImage(pinRow.pinPath)
                         text: pinRow.pinPath.length ? pinRow.pinPath.split("/").pop() : "Vista previa"
-                        color: "#F2E8DA"
+                        color: ThemeBackend.text
                         font.pixelSize: plugin.s(12)
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
@@ -185,7 +181,7 @@ SettingsPage {
                     Text {
                         Layout.fillWidth: true
                         text: pinRow.pinPath.length ? pinRow.pinPath : "Ningún archivo seleccionado"
-                        color: "#C6B8A7"
+                        color: ThemeBackend.subtext0
                         font.pixelSize: plugin.s(10)
                         elide: Text.ElideMiddle
                     }
