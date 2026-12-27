@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "vam.pinned-files",
   "name": "Pinned Files",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "description": "Add transparent, movable and resizable file previews to the desktop.",
   "license": "MIT",
   "api": 1,

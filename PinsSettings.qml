@@ -78,12 +78,22 @@ SettingsPage {
         return /\.(png|jpe?g|gif|webp|bmp|svg)$/i.test(String(path));
     }
 
-    Component.onCompleted: loadPins()
+    function hasSelectedFiles() {
+        return pinItems.some(item => String(item.path || "").trim().length > 0);
+    }
+
+    Component.onCompleted: {
+        loadPins();
+        if (hasSelectedFiles() && plugin) plugin.windows.open("pins");
+    }
 
     Connections {
         target: root.plugin
         ignoreUnknownSignals: true
-        function onSettingsChanged() { root.loadPins(); }
+        function onSettingsChanged() {
+            root.loadPins();
+            if (root.hasSelectedFiles()) root.plugin.windows.open("pins");
+        }
     }
 
     Text {
