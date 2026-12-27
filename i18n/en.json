@@ -1,0 +1,12 @@
+{
+  "settings_title": "Pinned files",
+  "settings_intro": "Choose images, GIFs or MP4 videos with the system file picker. Each file appears as a floating desktop window; add up to 32.",
+  "select_file": "Choose an image, GIF, video or other file",
+  "no_file": "No file",
+  "change_file": "Change file",
+  "choose_file": "Choose file",
+  "remove_file": "Remove",
+  "add_file": "Add file",
+  "toggle_pins": "Show or hide desktop pins",
+  "picker_title": "Choose a file to pin"
+}
